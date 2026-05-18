@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dominant Sayram - Avtomobil Aksessuarlar</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#E63946;--dark:#0a0a0f;--darker:#050508;--card:#111118;--card2:#16161f;--text:#f0f0f5;--muted:#888899;--border:#222233;--gold:#ffd700}
+body{font-family:'Montserrat',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--darker)}::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(5,5,8,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-links{display:flex;gap:8px}
+.nav-link{color:var(--muted);text-decoration:none;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;border-radius:6px;transition:all .3s;position:relative}
+.nav-link:hover,.nav-link.active{color:var(--text);background:rgba(230,57,70,.1)}
+.nav-link.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--red);border-radius:2px}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.social-links{display:flex;gap:8px}
+.social-btn{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .3s;border:1px solid var(--border)}
+.social-btn.tg{color:#2CA5E0;background:rgba(44,165,224,.1)}.social-btn.tg:hover{background:rgba(44,165,224,.25)}
+.social-btn.ig{color:#E1306C;background:rgba(225,48,108,.1)}.social-btn.ig:hover{background:rgba(225,48,108,.25)}
+.call-btn{background:var(--red);color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;transition:all .3s;white-space:nowrap}
+.call-btn:hover{background:#c0303c;transform:translateY(-1px)}
+.admin-nav-btn{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);padding:10px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s}
+.admin-nav-btn:hover{border-color:var(--red);color:var(--red)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(5,5,8,.98);border-bottom:1px solid var(--border);padding:20px 24px;z-index:999;flex-direction:column;gap:8px}
+.mobile-menu.open{display:flex}
+
+#loader{position:fixed;inset:0;background:var(--darker);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+.loader-logo{font-family:'Bebas Neue',cursive;font-size:52px;letter-spacing:6px;color:var(--red);animation:loaderPulse 1.2s ease-in-out infinite alternate}
+.loader-sub{font-size:12px;color:var(--muted);letter-spacing:3px;text-transform:uppercase}
+.loader-track{width:220px;height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:8px}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--red),#ff6b6b);border-radius:2px;animation:loaderFill 1.2s ease-in-out forwards}
+@keyframes loaderPulse{from{opacity:.4;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+@keyframes loaderFill{0%{width:0}100%{width:100%}}
+
+#hero{height:100vh;min-height:700px;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--darker) 0%,#0d0d1a 50%,var(--darker) 100%)}
+.hero-lines{position:absolute;inset:0;overflow:hidden;opacity:.12}
+.hero-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:lineScan 4s ease-in-out infinite}
+.hero-line:nth-child(1){top:20%;width:80%;left:10%}
+.hero-line:nth-child(2){top:45%;width:60%;left:20%;animation-delay:1.4s}
+.hero-line:nth-child(3){top:72%;width:90%;left:5%;animation-delay:2.8s}
+@keyframes lineScan{0%,100%{opacity:0;transform:scaleX(0)}50%{opacity:1;transform:scaleX(1)}}
+.hero-glow{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(230,57,70,.12) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.3);color:var(--red);padding:8px 18px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hero-tag::before{content:'';width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-title{font-family:'Bebas Neue',cursive;font-size:clamp(48px,7vw,90px);line-height:.95;letter-spacing:2px;margin-bottom:20px}
+.hero-title span{color:var(--red);display:block}
+.hero-desc{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-size:14px;font-weight:700;transition:all .3s;border:2px solid var(--red)}
+.btn-primary:hover{background:transparent;color:var(--red);transform:translateY(-2px)}
+.btn-outline{border:2px solid var(--border);color:var(--text);text-decoration:none;padding:14px 32px;border-radius:8px;font-size:14px;font-weight:700;transition:all .3s;cursor:pointer;background:none}
+.btn-outline:hover{border-color:var(--red);color:var(--red)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;transition:all .3s}
+.stat-card:hover{border-color:var(--red);transform:translateY(-4px)}
+.stat-num{font-family:'Bebas Neue',cursive;font-size:48px;color:var(--red);line-height:1}
+.stat-label{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+#categories{padding:100px 24px}
+.section-wrapper{max-width:1400px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-tag{display:inline-block;background:rgba(230,57,70,.1);color:var(--red);padding:6px 16px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.section-title{font-family:'Bebas Neue',cursive;font-size:clamp(36px,5vw,56px);letter-spacing:2px}
+.section-title span{color:var(--red)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 24px;text-align:center;cursor:pointer;transition:all .4s;text-decoration:none;display:block}
+.cat-card:hover{border-color:var(--red);transform:translateY(-8px);box-shadow:0 20px 60px rgba(230,57,70,.15)}
+.cat-icon{width:80px;height:80px;margin:0 auto 20px;background:rgba(230,57,70,.1);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;transition:.3s}
+.cat-card:hover .cat-icon{background:rgba(230,57,70,.2);transform:scale(1.1)}
+.cat-name{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:var(--text)}
+.cat-count{color:var(--muted);font-size:13px}
+
+#products{padding:60px 24px 100px}
+.search-wrap{max-width:500px;margin:0 auto 24px;position:relative}
+.search-wrap input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 48px 14px 20px;color:var(--text);font-family:inherit;font-size:14px;outline:none;transition:.3s}
+.search-wrap input:focus{border-color:var(--red)}
+.search-clear{display:none;position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;justify-content:center}
+.filter-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;font-family:inherit}
+.filter-btn:hover,.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.product-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .4s;cursor:pointer;position:relative;animation:cardIn .4s ease}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.product-card:hover{border-color:var(--red);transform:translateY(-6px);box-shadow:0 20px 50px rgba(230,57,70,.12)}
+.product-img{width:100%;height:200px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product-card:hover .product-img img{transform:scale(1.08)}
+.product-badge{position:absolute;top:12px;left:12px;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;z-index:1}
+.badge-new{background:#00c851}.badge-hot{background:#ff6b35}.badge-sale{background:#7c3aed}
+.product-info{padding:20px}
+.product-brand{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.product-name{font-size:15px;font-weight:600;margin-bottom:10px;line-height:1.4;color:var(--text)}
+.product-stock{display:flex;align-items:center;gap:6px;font-size:12px}
+.stock-dot{width:8px;height:8px;border-radius:50%}
+.stock-dot.in{background:#00c851;box-shadow:0 0 6px rgba(0,200,81,.5)}.stock-dot.out{background:#888}
+.product-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.product-price{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--red)}
+.call-order{background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.3);color:var(--red);padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .3s;font-family:inherit;text-decoration:none;display:inline-block}
+.call-order:hover{background:var(--red);color:#fff}
+
+#contact{padding:100px 24px;background:var(--darker)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact-info h2{font-family:'Bebas Neue',cursive;font-size:clamp(36px,4vw,52px);letter-spacing:2px;margin-bottom:20px;line-height:1.1}
+.contact-info h2 span{color:var(--red)}
+.contact-info p{color:var(--muted);line-height:1.7;margin-bottom:40px;font-size:15px}
+.contact-items{display:flex;flex-direction:column;gap:16px}
+.contact-item{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-decoration:none;color:var(--text);transition:all .3s}
+.contact-item:hover{border-color:var(--red);transform:translateX(8px)}
+.ci-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ci-icon.tg{background:rgba(44,165,224,.15);color:#2CA5E0}
+.ci-icon.ig{background:rgba(225,48,108,.15);color:#E1306C}
+.ci-icon.ph{background:rgba(230,57,70,.15);color:var(--red)}
+.ci-icon.addr{background:rgba(255,215,0,.1);color:var(--gold)}
+.ci-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.ci-value{font-size:15px;font-weight:600}
+.map-box{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;height:400px}
+.map-box iframe{width:100%;height:100%;border:none;filter:grayscale(30%) contrast(1.1)}
+
+footer{background:var(--darker);border-top:1px solid var(--border);padding:40px 24px}
+.footer-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-copy{color:var(--muted);font-size:13px}
+.footer-copy strong{color:var(--red)}
+.footer-fb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.fb-dot{width:8px;height:8px;border-radius:50%;background:#00c851;animation:pulse 2s infinite}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:3000;backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:520px;width:100%;padding:40px;position:relative;animation:modalIn .3s ease;max-height:90vh;overflow-y:auto}
+@keyframes modalIn{from{opacity:0;transform:scale(.92) translateY(24px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--card2);border:none;color:var(--muted);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.3s}
+.modal-close:hover{background:var(--red);color:#fff}
+.modal-img{width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:20px}
+.modal-badge{font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;color:#fff;display:inline-block;margin-bottom:12px}
+.modal-title{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;margin-bottom:8px}
+.modal-price{font-family:'Bebas Neue',cursive;font-size:44px;color:var(--red);margin-bottom:16px}
+.modal-desc{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px}
+.modal-tafsilot{display:none;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;font-size:13px;color:var(--muted);line-height:1.7;white-space:pre-wrap}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modal-call{flex:1;min-width:120px;background:var(--red);color:#fff;text-decoration:none;padding:14px;border-radius:10px;font-size:14px;font-weight:700;text-align:center;transition:.3s;border:none;cursor:pointer;font-family:inherit}
+.modal-call:hover{background:#b02030}
+.modal-tg-btn{flex:1;min-width:120px;background:rgba(44,165,224,.1);border:1px solid rgba(44,165,224,.3);color:#2CA5E0;text-decoration:none;padding:14px;border-radius:10px;font-size:14px;font-weight:700;text-align:center;transition:.3s}
+.modal-tg-btn:hover{background:rgba(44,165,224,.2)}
+.modal-taf-btn{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);padding:14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s}
+.modal-taf-btn:hover{border-color:var(--muted)}
+
+#admin-login{display:none;position:fixed;inset:0;background:rgba(5,5,8,.97);z-index:5000;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+#admin-login.show{display:flex}
+.admin-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px;width:400px;max-width:90vw}
+.admin-form h2{font-family:'Bebas Neue',cursive;font-size:36px;letter-spacing:3px;margin-bottom:8px;text-align:center}
+.admin-form p{color:var(--muted);text-align:center;font-size:13px;margin-bottom:32px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.form-group input{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text);font-size:15px;font-family:inherit;outline:none;transition:.3s}
+.form-group input:focus{border-color:var(--red)}
+.admin-submit{width:100%;background:var(--red);border:none;color:#fff;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s;margin-top:4px}
+.admin-submit:hover{background:#b02030}
+.admin-err{color:#ff6b6b;font-size:13px;text-align:center;margin-top:12px;display:none}
+.admin-back{background:none;border:none;color:var(--muted);width:100%;margin-top:16px;cursor:pointer;font-family:inherit;font-size:13px;transition:.3s}
+.admin-back:hover{color:var(--text)}
+
+#admin-panel{display:none;position:fixed;inset:0;background:var(--darker);z-index:4000;overflow-y:auto}
+#admin-panel.show{display:block}
+.admin-nav{background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.admin-title{font-family:'Bebas Neue',cursive;font-size:28px;letter-spacing:2px;color:var(--red);display:flex;align-items:center;gap:12px}
+.fb-live{font-size:11px;background:rgba(0,200,81,.1);border:1px solid rgba(0,200,81,.3);color:#00c851;padding:4px 10px;border-radius:20px;font-family:'Montserrat',sans-serif;letter-spacing:1px}
+.admin-body{max-width:1200px;margin:0 auto;padding:40px 24px}
+.admin-tabs{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap}
+.admin-tab{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:10px 22px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;transition:.3s}
+.admin-tab.active,.admin-tab:hover{background:var(--red);border-color:var(--red);color:#fff}
+.admin-section{display:none}.admin-section.active{display:block}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.astat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+.astat-num{font-family:'Bebas Neue',cursive;font-size:44px;color:var(--red)}
+.astat-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.firebase-info{background:linear-gradient(135deg,rgba(230,57,70,.08),rgba(0,200,81,.05));border:1px solid rgba(0,200,81,.2);border-radius:16px;padding:28px;margin-bottom:20px}
+.firebase-info h3{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:2px;color:#00c851;margin-bottom:8px}
+.firebase-info p{color:var(--muted);font-size:13px;line-height:1.6}
+.admin-products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.apc{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.3s}
+.apc:hover{border-color:rgba(230,57,70,.3)}
+.apc-img{width:100%;height:160px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;cursor:pointer;overflow:hidden}
+.apc-img img{width:100%;height:100%;object-fit:cover}
+.apc-img-overlay{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;opacity:0;transition:.3s}
+.apc-img:hover .apc-img-overlay{opacity:1}
+.apc-body{padding:16px}
+.apc-name{font-size:14px;font-weight:600;margin-bottom:4px;color:var(--text)}
+.apc-cat{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.apc-price{color:var(--red);font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;margin-bottom:12px}
+.apc-actions{display:flex;gap:8px}
+.apc-btn{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid;transition:.3s}
+.apc-toggle{background:none;border-color:var(--border);color:var(--muted)}.apc-toggle.in{border-color:rgba(0,200,81,.4);color:#00c851}
+.apc-del{background:none;border-color:var(--border);color:var(--muted)}.apc-del:hover{border-color:#ff4444;color:#ff4444}
+.add-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px}
+.add-form h3{font-family:'Bebas Neue',cursive;font-size:28px;letter-spacing:2px;margin-bottom:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ff{display:flex;flex-direction:column;gap:7px}
+.ff label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.ff input,.ff select,.ff textarea{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:14px;outline:none;transition:.3s}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--red)}
+.ff select option{background:var(--card2)}
+.ff.full{grid-column:1/-1}
+.img-upload-btn{background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.3);color:var(--red);padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s}
+.img-upload-btn:hover{background:rgba(230,57,70,.2)}
+.add-btn{background:var(--red);border:none;color:#fff;padding:14px 36px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s;margin-top:8px}
+.add-btn:hover{background:#b02030}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border-radius:10px;padding:14px 22px;font-size:14px;font-weight:600;z-index:9999;transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none;border:1px solid}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.ok{border-color:rgba(0,200,81,.4);color:#00c851}
+.toast.err{border-color:rgba(255,68,68,.4);color:#ff4444}
+
+.reveal{opacity:0;transform:translateY(28px);transition:all .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+#ai-fab{position:fixed;bottom:28px;right:28px;z-index:2900;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#E63946,#b02030);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;box-shadow:0 6px 28px rgba(230,57,70,.5);transition:all .3s}
+#ai-fab:hover{transform:scale(1.1)}
+.fab-icon{font-size:24px;line-height:1}
+.fab-label{font-family:'Bebas Neue',cursive;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.8)}
+.ai-badge{position:absolute;top:-2px;right:-2px;background:#00c851;color:#fff;font-size:8px;font-weight:800;padding:2px 5px;border-radius:8px;border:2px solid var(--dark);animation:pulse 2s infinite}
+#ai-win{position:fixed;bottom:104px;right:28px;z-index:2900;width:365px;max-width:calc(100vw - 32px);background:var(--card);border:1px solid rgba(230,57,70,.2);border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.7);display:none;flex-direction:column;max-height:calc(100vh - 140px)}
+#ai-win.open{display:flex;animation:chatIn .3s ease}
+@keyframes chatIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ai-head{background:linear-gradient(135deg,#120408,#1e060d);border-bottom:1px solid rgba(230,57,70,.2);padding:14px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.ai-av-wrap{position:relative;flex-shrink:0}
+.ai-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#E63946,#c0303c);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:18px;color:#fff;box-shadow:0 0 16px rgba(230,57,70,.4)}
+.ai-on{position:absolute;bottom:1px;right:1px;width:10px;height:10px;background:#00c851;border-radius:50%;border:2px solid #120408;box-shadow:0 0 6px rgba(0,200,81,.7)}
+.ai-name{font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:3px;color:var(--red);line-height:1}
+.ai-sub{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:1px;margin-top:2px}
+.ai-close{background:rgba(255,255,255,.07);border:none;color:var(--muted);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:.3s;margin-left:auto}
+.ai-close:hover{background:var(--red);color:#fff}
+.ai-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:200px}
+.ai-msgs::-webkit-scrollbar{width:3px}
+.ai-msgs::-webkit-scrollbar-thumb{background:var(--border)}
+.msg{display:flex;gap:7px;align-items:flex-end;animation:msgIn .2s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+.msg-av{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.msg.bot .msg-av{background:linear-gradient(135deg,var(--red),#c0303c);color:#fff;font-family:'Bebas Neue',cursive;letter-spacing:1px}
+.msg.user .msg-av{background:rgba(255,255,255,.08);color:var(--muted);font-size:13px}
+.msg-bub{max-width:84%;padding:8px 12px;border-radius:13px;font-size:13px;line-height:1.5}
+.msg.bot .msg-bub{background:var(--card2);border:1px solid var(--border);color:var(--text);border-bottom-left-radius:3px}
+.msg.user .msg-bub{background:linear-gradient(135deg,var(--red),#b02030);color:#fff;border-bottom-right-radius:3px}
+.msg-time{font-size:10px;color:var(--muted);margin-top:2px}
+.msg.user .msg-time{text-align:right}
+.typing-ind{display:flex;gap:4px;align-items:center;padding:8px 12px;background:var(--card2);border:1px solid var(--border);border-radius:13px;border-bottom-left-radius:3px;width:fit-content}
+.td{width:6px;height:6px;background:var(--red);border-radius:50%;opacity:.5;animation:tdBounce 1.2s infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tdBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-7px);opacity:1}}
+.ai-quick{padding:8px 12px;display:flex;gap:5px;flex-wrap:wrap;border-top:1px solid var(--border);background:rgba(0,0,0,.3);flex-shrink:0}
+.qbtn{background:rgba(230,57,70,.08);border:1px solid rgba(230,57,70,.2);color:rgba(230,57,70,.9);padding:5px 10px;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap}
+.qbtn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.ai-input-bar{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end;flex-shrink:0}
+#aiInput{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:8px 12px;color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:.3s;resize:none;line-height:1.4;max-height:90px;overflow-y:auto}
+#aiInput:focus{border-color:var(--red)}
+#aiSend{background:var(--red);border:none;color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0}
+#aiSend:hover{background:#b02030}
+#aiSend:disabled{background:var(--border);cursor:not-allowed}
+#aiSend svg{width:14px;height:14px;fill:#fff}
+
+@media(max-width:1024px){.hero-content{grid-template-columns:1fr}.hero-stats{display:none}.cat-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}.admin-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.nav-links,.social-links{display:none}.hamburger{display:flex}.cat-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}#ai-win{right:12px;width:calc(100vw - 24px)}#ai-fab{right:16px;bottom:16px}}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">DOMINANT</div>
+  <div class="loader-sub">Yuklanmoqda...</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <svg width="160" height="44" viewBox="0 0 160 44" fill="none">
+        <polygon points="22,2 38,11 38,33 22,42 6,33 6,11" fill="#E63946" opacity="0.15"/>
+        <polygon points="22,2 38,11 38,33 22,42 6,33 6,11" fill="none" stroke="#E63946" stroke-width="1.5"/>
+        <text x="22" y="29" text-anchor="middle" font-family="'Bebas Neue',cursive" font-size="22" fill="#E63946">D</text>
+        <text x="50" y="24" font-family="'Bebas Neue',cursive" font-size="22" fill="#f0f0f5" letter-spacing="3">DOMINANT</text>
+        <rect x="50" y="29" width="100" height="2" fill="#E63946" rx="1"/>
+        <text x="50" y="40" font-family="'Montserrat',sans-serif" font-size="8" fill="#888899" letter-spacing="4" font-weight="600">SAYRAM</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link active">Bosh sahifa</a>
+      <a href="#categories" class="nav-link">Kategoriyalar</a>
+      <a href="#products" class="nav-link">Mahsulotlar</a>
+      <a href="#contact" class="nav-link">Aloqa</a>
+    </div>
+    <div class="nav-cta">
+      <div class="social-links">
+        <a href="https://t.me/KY9N37YR" target="_blank" class="social-btn tg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="https://instagram.com/dominant_sayram" target="_blank" class="social-btn ig">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+      </div>
+      <a href="tel:+998901234567" class="call-btn" id="callBtn">📞 Qo'ng'iroq</a>
+      <button onclick="showAdminLogin()" class="admin-nav-btn">⚙ Admin</button>
+      <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" class="nav-link" onclick="closeMenu()">Bosh sahifa</a>
+  <a href="#categories" class="nav-link" onclick="closeMenu()">Kategoriyalar</a>
+  <a href="#products" class="nav-link" onclick="closeMenu()">Mahsulotlar</a>
+  <a href="#contact" class="nav-link" onclick="closeMenu()">Aloqa</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"><div class="hero-line"></div><div class="hero-line"></div><div class="hero-line"></div></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">🔴 Toshkent — Yunusobod tumani</div>
+      <h1 class="hero-title">AVTOMOBIL <span>SIDENASI CHEXOLLARI</span></h1>
+      <p class="hero-desc">Barcha rusumlar uchun premium sifatli sidenasi chexollari, demete chexollar, BYD chexollari va nakitkalar. 80+ model.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Mahsulotlarni ko'rish</a>
+        <a href="tel:+998901234567" class="btn-outline" id="heroCallBtn">📞 Qo'ng'iroq</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card reveal"><div class="stat-num">80+</div><div class="stat-label">Chexol modeli</div></div>
+      <div class="stat-card reveal"><div class="stat-num">500+</div><div class="stat-label">Baxtli mijozlar</div></div>
+      <div class="stat-card reveal"><div class="stat-num">10+</div><div class="stat-label">Yillik tajriba</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <div class="section-tag">Kategoriyalar</div>
+      <h2 class="section-title">MAHSULOT <span>TURLARI</span></h2>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <div class="section-tag">Do'kon</div>
+      <h2 class="section-title">BARCHA <span>MAHSULOTLAR</span></h2>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" oninput="searchProducts(this.value)" placeholder="🔍 Mahsulot qidirish... (Toyota, BYD, Rulda...)">
+      <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-wrapper">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h2>BIZ BILAN <span>BOG'LANING</span></h2>
+        <p>Savollaringiz bormi? Narx bilishni xohlaysizmi? Quyidagi usullardan birida murojaat qiling.</p>
+        <div class="contact-items">
+          <a href="https://t.me/KY9N37YR" target="_blank" class="contact-item">
+            <div class="ci-icon tg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+            <div><div class="ci-label">Telegram</div><div class="ci-value">@KY9N37YR</div></div>
+          </a>
+          <a href="https://instagram.com/dominant_sayram" target="_blank" class="contact-item">
+            <div class="ci-icon ig"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></div>
+            <div><div class="ci-label">Instagram</div><div class="ci-value">@dominant_sayram</div></div>
+          </a>
+          <a href="tel:+998901234567" class="contact-item" id="phoneLink">
+            <div class="ci-icon ph">📞</div>
+            <div><div class="ci-label">Telefon</div><div class="ci-value" id="phoneDisplay">+998 90 123 45 67</div></div>
+          </a>
+          <a href="https://www.google.com/maps?q=41.372192,69.311120" target="_blank" class="contact-item">
+            <div class="ci-icon addr">📍</div>
+            <div><div class="ci-label">Manzil</div><div class="ci-value" id="addrDisplay">Toshkent, Yunusobod, 19-kvartal, Beshqayragoch somsa yonida</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="map-box">
+          <iframe src="https://www.google.com/maps?q=41.372192,69.311120&z=17&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2015 <strong>Dominant Sayram</strong>. Barcha huquqlar himoyalangan.</div>
+    <div class="footer-fb">
+      <div class="fb-dot"></div>
+      Mahsulotlar localStorage — qurilmangizda saqlanadi
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="productModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img class="modal-img" id="modalImg" src="" alt="" style="display:none">
+    <div id="modalBadge" class="modal-badge" style="display:none"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-price" id="modalPrice"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-tafsilot" id="modalTafsilot"></div>
+    <div class="modal-actions">
+      <a href="tel:+998901234567" class="modal-call" id="modalCall">📞 Qo'ng'iroq</a>
+      <a href="https://t.me/KY9N37YR" target="_blank" class="modal-tg-btn">✈️ Telegram</a>
+      <button class="modal-taf-btn" id="tafBtn" onclick="toggleTaf()" style="display:none">📋 Tafsilotlar</button>
+    </div>
+  </div>
+</div>
+
+<div id="admin-login">
+  <div class="admin-form">
+    <h2>⚙ ADMIN</h2>
+    <p>Boshqaruv paneliga kirish</p>
+    <div class="form-group"><label>Login</label><input type="text" id="adminUser" placeholder="Login kiriting"></div>
+    <div class="form-group"><label>Parol</label><input type="password" id="adminPass" placeholder="Parol kiriting" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+    <button class="admin-submit" onclick="adminLogin()">Kirish</button>
+    <div class="admin-err" id="adminErr">Login yoki parol noto'g'ri!</div>
+    <button class="admin-back" onclick="hideAdminLogin()">← Orqaga</button>
+  </div>
+</div>
+
+<div id="admin-panel">
+  <div class="admin-nav">
+    <div class="admin-title">⚙ ADMIN PANEL <span class="fb-live">🟢 LIVE</span></div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span style="color:var(--muted);font-size:13px">Salom, Admin!</span>
+      <button style="background:none;border:1px solid var(--border);color:var(--muted);padding:8px 18px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;transition:.3s" onmouseover="this.style.borderColor='var(--red)';this.style.color='var(--red)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'" onclick="adminLogout()">Chiqish</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+      <button class="admin-tab" onclick="switchTab('products')">📦 Mahsulotlar</button>
+      <button class="admin-tab" onclick="switchTab('add')">➕ Yangi mahsulot</button>
+      <button class="admin-tab" onclick="switchTab('cats')">🏷️ Kategoriyalar</button>
+      <button class="admin-tab" onclick="switchTab('settings')">⚙ Sozlamalar</button>
+    </div>
+    <div class="admin-section active" id="tab-dashboard">
+      <div class="admin-stats">
+        <div class="astat"><div class="astat-num" id="statTotal">–</div><div class="astat-label">Jami mahsulot</div></div>
+        <div class="astat"><div class="astat-num" id="statIn">–</div><div class="astat-label">Mavjud</div></div>
+        <div class="astat"><div class="astat-num" id="statOut">–</div><div class="astat-label">Tugagan</div></div>
+        <div class="astat"><div class="astat-num" id="statCats">–</div><div class="astat-label">Kategoriya</div></div>
+      </div>
+      <div class="firebase-info">
+        <h3>💾 LOCALSTORAGE</h3>
+        <p>Mahsulotlar brauzeringizda saqlanadi. Firebase ulash uchun config ni to'g'rilang.<br>
+        Hozirda barcha o'zgarishlar <strong>darhol</strong> saqlanaqa va saqlanadi.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="add-btn" onclick="switchTab('add')">➕ Yangi mahsulot qo'shish</button>
+        <button class="add-btn" style="background:rgba(230,57,70,.1);color:var(--red);border:1px solid rgba(230,57,70,.3)" onclick="switchTab('products')">📦 Mahsulotlarni boshqarish</button>
+      </div>
+    </div>
+    <div class="admin-section" id="tab-products">
+      <h3 style="font-family:'Bebas Neue',cursive;font-size:28px;letter-spacing:2px;margin-bottom:24px">BARCHA MAHSULOTLAR</h3>
+      <div class="admin-products-grid" id="adminGrid"></div>
+    </div>
+    <div class="admin-section" id="tab-add">
+      <div class="add-form">
+        <h3>YANGI MAHSULOT QO'SHISH</h3>
+        <div class="form-grid">
+          <div class="ff"><label>Nomi *</label><input type="text" id="pName" placeholder="Toyota Camry Gitara Chexol"></div>
+          <div class="ff"><label>Kategoriya *</label><input type="text" id="pCat" list="catSuggestions" placeholder="Gitara, Demete, BYD..."><datalist id="catSuggestions"></datalist></div>
+          <div class="ff"><label>Narxi (so'm) *</label><input type="number" id="pPrice" placeholder="350000"></div>
+          <div class="ff"><label>Brend</label><input type="text" id="pBrand" placeholder="Toyota, BYD, Universal"></div>
+          <div class="ff full">
+            <label>Rasm (ixtiyoriy)</label>
+            <div style="display:flex;align-items:center;gap:12px">
+              <button type="button" class="img-upload-btn" onclick="document.getElementById('pImgFile').click()">📷 Rasm tanlash</button>
+              <input type="file" id="pImgFile" accept="image/*" style="display:none" onchange="previewImg(this)">
+              <span id="imgNote" style="color:var(--muted);font-size:12px">Rasm tanlanmagan</span>
+            </div>
+            <input type="hidden" id="pImg">
+          </div>
+          <div class="ff"><label>Badge</label>
+            <select id="pBadge"><option value="">Yo'q</option><option value="Yangi">🟢 Yangi</option><option value="Ommabop">🔥 Ommabop</option><option value="Chegirma">💥 Chegirma</option></select>
+          </div>
+          <div class="ff"><label>Holati</label>
+            <select id="pStock"><option value="1">✅ Mavjud</option><option value="0">❌ Tugagan</option></select>
+          </div>
+          <div class="ff full"><label>Tavsif</label><textarea id="pDesc" rows="2" placeholder="Qisqacha tavsif..."></textarea></div>
+          <div class="ff full"><label>Tafsilotlar</label><textarea id="pTafsilot" rows="3" placeholder="Material, o'lcham, kafolat..."></textarea></div>
+        </div>
+        <button class="add-btn" onclick="addProduct()">➕ Mahsulot qo'shish</button>
+      </div>
+    </div>
+    <div class="admin-section" id="tab-cats">
+      <div class="add-form" style="margin-bottom:24px">
+        <h3>YANGI KATEGORIYA</h3>
+        <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+          <div class="ff" style="flex:1;min-width:200px"><label>Nomi</label><input type="text" id="newCatName" placeholder="Masalan: Toyota, Rulda..."></div>
+          <button class="add-btn" style="margin-top:0;height:44px" onclick="addCategory()">➕ Qo'shish</button>
+        </div>
+      </div>
+      <div class="add-form"><h3>MAVJUD KATEGORIYALAR</h3><div id="catManageGrid" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px"></div></div>
+    </div>
+    <div class="admin-section" id="tab-settings">
+      <div class="add-form">
+        <h3>SOZLAMALAR</h3>
+        <div class="form-grid">
+          <div class="ff"><label>Telefon</label><input type="text" id="settPhone"></div>
+          <div class="ff"><label>Telegram</label><input type="text" id="settTg"></div>
+          <div class="ff"><label>Instagram</label><input type="text" id="settIg"></div>
+          <div class="ff"><label>Manzil</label><input type="text" id="settAddr"></div>
+        </div>
+        <button class="add-btn" onclick="saveSettings()">💾 Saqlash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<button id="ai-fab" onclick="toggleChat()">
+  <div class="ai-badge">AI</div>
+  <div class="fab-icon">💬</div>
+  <div class="fab-label">DOMINANT</div>
+</button>
+
+<div id="ai-win">
+  <div class="ai-head">
+    <div class="ai-av-wrap"><div class="ai-av">D</div><div class="ai-on"></div></div>
+    <div class="ai-info"><div class="ai-name">DOMINANT AI</div><div class="ai-sub">AVTOMOBIL AKSESSUAR YORDAMCHISI</div></div>
+    <button class="ai-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs"></div>
+  <div class="ai-quick">
+    <button class="qbtn" onclick="sendQ('Narxlar qancha?')">💰 Narxlar</button>
+    <button class="qbtn" onclick="sendQ('Toyota chexol bormi?')">🚗 Toyota</button>
+    <button class="qbtn" onclick="sendQ('BYD chexollari haqida')">⚡ BYD</button>
+    <button class="qbtn" onclick="sendQ('Manzil qayerda?')">📍 Manzil</button>
+    <button class="qbtn" onclick="sendQ('Qanday tolov usullari bor?')">💳 To'lov</button>
+    <button class="qbtn" onclick="sendQ('Yetkazib berish bormi?')">🚚 Yetkazib</button>
+  </div>
+  <div class="ai-input-bar">
+    <textarea id="aiInput" placeholder="Savolingizni yozing..." rows="1" onkeydown="aiKey(event)" oninput="aiResize(this)"></textarea>
+    <button id="aiSend" onclick="sendMsg()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG
+// ============================================================
+const ADMIN_USER = 'botr0418';
+const ADMIN_PASS = '1490';
+const LS_KEY = 'dominant_products';
+const LS_CATS = 'dominant_cats';
+const LS_SETTINGS = 'dominant_settings';
+
+let products = [];
+let extraCats = [];
+let settings = {
+  phone: '+998 90 123 45 67',
+  tg: '@KY9N37YR',
+  ig: 'dominant_sayram',
+  addr: 'Toshkent, Yunusobod, 19-kvartal, Beshqayragoch somsa yonida'
+};
+let curFilter = 'all';
+let curSearch = '';
+
+// ============================================================
+// DEFAULT PRODUCTS
+// ============================================================
+function makeDefaults() {
+  const cats = {
+    Gitara: [
+      ['Toyota Camry Gitara Chexol (Qora)', 'Toyota', 450000, 'Ommabop'],
+      ['Nexia 3 Gitara Chexol', 'Nexia', 280000, ''],
+      ['Cobalt Gitara Chexol (Bej)', 'Cobalt', 260000, ''],
+      ['Malibu Gitara Chexol', 'Malibu', 320000, 'Yangi'],
+      ['Spark Gitara Chexol', 'Spark', 220000, ''],
+      ['Tracker Gitara Chexol (Premium)', 'Tracker', 480000, 'Ommabop'],
+      ['Jolion Gitara Chexol', 'Haval', 380000, 'Yangi'],
+      ['Hyundai Tucson Gitara', 'Hyundai', 460000, 'Ommabop'],
+      ['KIA Sportage Gitara', 'KIA', 470000, ''],
+      ['Toyota Corolla Gitara', 'Toyota', 430000, ''],
+    ],
+    Demete: [
+      ['Nexia 3 Demete Chexol (Full Set)', 'Nexia', 650000, 'Ommabop'],
+      ['Cobalt Demete Chexol', 'Cobalt', 600000, ''],
+      ['Malibu Demete Chexol (Premium)', 'Malibu', 750000, 'Yangi'],
+      ['Tracker Demete Full Set', 'Tracker', 950000, 'Ommabop'],
+      ['Toyota Camry Demete (7D)', 'Toyota', 1100000, ''],
+      ['Hyundai Creta Demete', 'Hyundai', 850000, ''],
+      ['KIA Sportage Demete Set', 'KIA', 900000, ''],
+      ['Changan CS35 Demete', 'Changan', 720000, 'Yangi'],
+    ],
+    BYD: [
+      ['BYD Song Plus Chexol', 'BYD', 980000, 'Yangi'],
+      ['BYD Atto 3 Chexol (Premium)', 'BYD', 1050000, 'Ommabop'],
+      ["BYD Seal Chexol (To'liq Set)", 'BYD', 1200000, 'Yangi'],
+      ['BYD Han Chexol (Luxury)', 'BYD', 1350000, ''],
+      ['BYD Dolphin Chexol', 'BYD', 880000, 'Yangi'],
+      ['BYD Seagull Chexol', 'BYD', 580000, 'Yangi'],
+    ],
+    Nakitka: [
+      ['Rulda Nakitka (Qora deri)', 'Universal', 180000, 'Ommabop'],
+      ['Rulda Nakitka (Carbon Look)', 'Universal', 220000, 'Yangi'],
+      ["Dashboard Nakitka To'liq Set", 'Universal', 450000, 'Ommabop'],
+      ['Oyoq Gilami (4ta) Qora', 'Universal', 280000, ''],
+      ['Carbon Fiber Nakitka Set', 'Sport', 380000, 'Ommabop'],
+    ]
+  };
+  const arr = [];
+  let id = 1;
+  Object.entries(cats).forEach(([cat, items]) => {
+    items.forEach(([name, brand, price, badge]) => {
+      arr.push({
+        id: 'p' + id++,
+        name, brand, category: cat, price, badge,
+        desc: `${brand} uchun sifatli ${cat.toLowerCase()} chexol. Tez o'rnatish, uzoq xizmat muddati.`,
+        img: '', inStock: 1, tafsilot: '', createdAt: Date.now()
+      });
+    });
+  });
+  return arr;
+}
+
+// ============================================================
+// LOCALSTORAGE HELPERS
+// ============================================================
+function saveProducts() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(products)); } catch(e) {}
+}
+function loadProducts() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) { products = JSON.parse(raw); return true; }
+  } catch(e) {}
+  return false;
+}
+function saveCats() {
+  try { localStorage.setItem(LS_CATS, JSON.stringify(extraCats)); } catch(e) {}
+}
+function loadCats() {
+  try {
+    const raw = localStorage.getItem(LS_CATS);
+    if (raw) { extraCats = JSON.parse(raw); }
+  } catch(e) {}
+}
+function saveSettingsLS() {
+  try { localStorage.setItem(LS_SETTINGS, JSON.stringify(settings)); } catch(e) {}
+}
+function loadSettingsLS() {
+  try {
+    const raw = localStorage.getItem(LS_SETTINGS);
+    if (raw) { settings = JSON.parse(raw); }
+  } catch(e) {}
+}
+
+// ============================================================
+// INIT — runs immediately, no Firebase wait
+// ============================================================
+function init() {
+  loadSettingsLS();
+  loadCats();
+  if (!loadProducts()) {
+    products = makeDefaults();
+    saveProducts();
+  }
+  applySettings();
+  renderProducts('all');
+  renderFilterBar();
+  renderCatGrid();
+  updateAdminStats();
+  setupScrollReveal();
+  setupNavHighlight();
+  addBotMsg("Salom! 👋 Men Dominant Sayram AI yordamchisiman. Chexollar, narxlar yoki manzil haqida savollaringizga javob beraman!");
+  // Hide loader
+  document.getElementById('loader').classList.add('hide');
+}
+
+// Start immediately on DOM ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function fp(p) { return new Intl.NumberFormat('uz-UZ').format(p) + " so'm"; }
+function catEmoji(c) {
+  const m = { gitara: '🚗', demete: '🛡️', byd: '⚡', nakitka: '🎯' };
+  return m[(c || '').toLowerCase()] || '🏷️';
+}
+function badgeClass(b) { return b === 'Yangi' ? 'badge-new' : b === 'Ommabop' ? 'badge-hot' : 'badge-sale'; }
+function genId() { return 'p' + Date.now() + Math.random().toString(36).slice(2,6); }
+
+function applySettings() {
+  const ph = settings.phone || '+998 90 123 45 67';
+  const phEl = document.getElementById('phoneDisplay');
+  const phLink = document.getElementById('phoneLink');
+  const callBtn = document.getElementById('callBtn');
+  const heroCall = document.getElementById('heroCallBtn');
+  if (phEl) phEl.textContent = ph;
+  if (phLink) phLink.href = 'tel:' + ph.replace(/\s/g,'');
+  if (callBtn) callBtn.href = 'tel:' + ph.replace(/\s/g,'');
+  if (heroCall) heroCall.href = 'tel:' + ph.replace(/\s/g,'');
+  if (document.getElementById('addrDisplay')) document.getElementById('addrDisplay').textContent = settings.addr || '';
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderProducts(filter) {
+  curFilter = filter;
+  let list = filter === 'all' ? [...products] : products.filter(p => p.category === filter);
+  if (curSearch) {
+    const s = curSearch.toLowerCase();
+    list = list.filter(p =>
+      (p.name || '').toLowerCase().includes(s) ||
+      (p.brand || '').toLowerCase().includes(s) ||
+      (p.category || '').toLowerCase().includes(s)
+    );
+  }
+  const grid = document.getElementById('productsGrid');
+  if (!list.length) {
+    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:60px 0">🔍 Mahsulot topilmadi</p>';
+    return;
+  }
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" onclick='openModal(${JSON.stringify(JSON.stringify(p))})'>
+      ${p.badge ? `<div class="product-badge ${badgeClass(p.badge)}">${p.badge}</div>` : ''}
+      <div class="product-img">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<span>${catEmoji(p.category)}</span>`}</div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand || ''}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-stock"><div class="stock-dot ${p.inStock ? 'in' : 'out'}"></div><span style="color:var(--muted)">${p.inStock ? 'Mavjud' : 'Tugagan'}</span></div>
+        <div class="product-footer">
+          <div class="product-price">${fp(p.price)}</div>
+          <a href="tel:${(settings.phone||'').replace(/\s/g,'')}" class="call-order" onclick="event.stopPropagation()">📞 Buyurtma</a>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function getAllCats() {
+  const fromProds = [...new Set(products.map(p => p.category).filter(Boolean))];
+  return [...new Set([...extraCats, ...fromProds])];
+}
+
+function renderCatGrid() {
+  const cats = getAllCats();
+  const grid = document.getElementById('catGrid');
+  if (!grid) return;
+  grid.innerHTML = cats.map(c => {
+    const cnt = products.filter(p => p.category === c).length;
+    return `<a href="#products" class="cat-card reveal" onclick="filterProducts('${c}')">
+      <div class="cat-icon">${catEmoji(c)}</div>
+      <div class="cat-name">${c}</div>
+      <div class="cat-count">${cnt} model</div>
+    </a>`;
+  }).join('');
+  grid.querySelectorAll('.reveal').forEach(el => revealObs && revealObs.observe(el));
+}
+
+function renderFilterBar() {
+  const cats = getAllCats();
+  document.getElementById('filterBar').innerHTML =
+    `<button class="filter-btn ${curFilter === 'all' ? 'active' : ''}" onclick="filterProducts('all')">Barchasi (${products.length})</button>` +
+    cats.map(c => {
+      const cnt = products.filter(p => p.category === c).length;
+      return `<button class="filter-btn ${curFilter === c ? 'active' : ''}" onclick="filterProducts('${c}')">${c} (${cnt})</button>`;
+    }).join('');
+  const dl = document.getElementById('catSuggestions');
+  if (dl) dl.innerHTML = cats.map(c => `<option value="${c}">`).join('');
+}
+
+function filterProducts(f) {
+  curFilter = f;
+  renderFilterBar();
+  renderProducts(f);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+function searchProducts(val) {
+  curSearch = val.trim().toLowerCase();
+  document.getElementById('searchClear').style.display = curSearch ? 'block' : 'none';
+  renderProducts(curFilter);
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  curSearch = '';
+  document.getElementById('searchClear').style.display = 'none';
+  renderProducts(curFilter);
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(pJson) {
+  const p = typeof pJson === 'string' ? JSON.parse(pJson) : pJson;
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalPrice').textContent = fp(p.price);
+  document.getElementById('modalDesc').textContent = p.desc || '';
+  const bdg = document.getElementById('modalBadge');
+  if (p.badge) { bdg.textContent = p.badge; bdg.style.display = 'inline-block'; bdg.className = 'modal-badge ' + badgeClass(p.badge); }
+  else { bdg.style.display = 'none'; }
+  const img = document.getElementById('modalImg');
+  img.src = p.img || ''; img.style.display = p.img ? 'block' : 'none';
+  const taf = document.getElementById('modalTafsilot');
+  taf.style.display = 'none'; taf.textContent = p.tafsilot || '';
+  document.getElementById('tafBtn').style.display = p.tafsilot ? 'inline-block' : 'none';
+  document.getElementById('modalCall').href = 'tel:' + (settings.phone || '').replace(/\s/g, '');
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { document.getElementById('productModal').classList.remove('open'); document.body.style.overflow = ''; }
+function toggleTaf() {
+  const el = document.getElementById('modalTafsilot');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ============================================================
+// ADMIN AUTH
+// ============================================================
+function showAdminLogin() { document.getElementById('admin-login').classList.add('show'); }
+function hideAdminLogin() { document.getElementById('admin-login').classList.remove('show'); document.getElementById('adminErr').style.display = 'none'; }
+function adminLogin() {
+  const u = document.getElementById('adminUser').value;
+  const p = document.getElementById('adminPass').value;
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    hideAdminLogin();
+    document.getElementById('admin-panel').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    updateAdminStats();
+    loadSettingsForm();
+  } else {
+    document.getElementById('adminErr').style.display = 'block';
+  }
+}
+function adminLogout() {
+  document.getElementById('admin-panel').classList.remove('show');
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+  document.body.style.overflow = '';
+}
+function switchTab(tab) {
+  const tabs = ['dashboard', 'products', 'add', 'cats', 'settings'];
+  document.querySelectorAll('.admin-tab').forEach((t, i) => t.classList.toggle('active', tabs[i] === tab));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'products') renderAdminGrid();
+  if (tab === 'cats') renderCatManage();
+}
+
+// ============================================================
+// ADMIN STATS & GRID
+// ============================================================
+function updateAdminStats() {
+  document.getElementById('statTotal').textContent = products.length;
+  document.getElementById('statIn').textContent = products.filter(p => p.inStock).length;
+  document.getElementById('statOut').textContent = products.filter(p => !p.inStock).length;
+  document.getElementById('statCats').textContent = getAllCats().length;
+}
+
+function renderAdminGrid() {
+  document.getElementById('adminGrid').innerHTML = products.map(p => `
+    <div class="apc">
+      <div class="apc-img" onclick="changeImgLocal('${p.id}')">
+        ${p.img ? `<img src="${p.img}" alt="">` : catEmoji(p.category)}
+        <div class="apc-img-overlay">📷 Rasm o'zgartirish</div>
+      </div>
+      <div class="apc-body">
+        <div class="apc-cat">${p.category} · ${p.brand || ''}</div>
+        <div class="apc-name">${p.name}</div>
+        <div class="apc-price">${fp(p.price)}</div>
+        <div class="apc-actions">
+          <button class="apc-btn apc-toggle ${p.inStock ? 'in' : ''}" onclick="toggleStockLocal('${p.id}',${p.inStock})">${p.inStock ? '✅ Mavjud' : '❌ Tugagan'}</button>
+          <button class="apc-btn apc-del" onclick="delProductLocal('${p.id}')">🗑 O'chir</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderCatManage() {
+  const cats = getAllCats();
+  document.getElementById('catManageGrid').innerHTML = cats.map(c => `
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+      <span>${catEmoji(c)}</span>
+      <span style="font-size:14px;font-weight:600">${c}</span>
+      <span style="color:var(--muted);font-size:12px">${products.filter(p=>p.category===c).length} mahsulot</span>
+      ${extraCats.includes(c) ? `<button onclick="deleteCat('${c}')" style="background:none;border:none;color:#ff4444;cursor:pointer;margin-left:auto;font-size:14px">✕</button>` : ''}
+    </div>`).join('');
+}
+
+// ============================================================
+// CRUD (localStorage)
+// ============================================================
+function addProduct() {
+  const name = document.getElementById('pName').value.trim();
+  const price = parseInt(document.getElementById('pPrice').value);
+  if (!name || !price) { toast('⚠ Nom va narx kiriting!', 'err'); return; }
+  const product = {
+    id: genId(),
+    name,
+    brand: document.getElementById('pBrand').value.trim() || 'Universal',
+    category: document.getElementById('pCat').value.trim() || 'Boshqa',
+    price,
+    badge: document.getElementById('pBadge').value,
+    desc: document.getElementById('pDesc').value.trim() || `${name} — sifatli mahsulot.`,
+    tafsilot: document.getElementById('pTafsilot').value.trim(),
+    img: document.getElementById('pImg').value,
+    inStock: parseInt(document.getElementById('pStock').value),
+    createdAt: Date.now()
+  };
+  products.unshift(product);
+  saveProducts();
+  renderProducts(curFilter);
+  renderFilterBar();
+  renderCatGrid();
+  updateAdminStats();
+  toast('✅ Mahsulot qo\'shildi!', 'ok');
+  ['pName','pPrice','pBrand','pImg','pDesc','pTafsilot'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('imgNote').textContent = 'Rasm tanlanmagan';
+  switchTab('products');
+}
+
+function delProductLocal(id) {
+  if (!confirm("O'chirasizmi?")) return;
+  products = products.filter(p => p.id !== id);
+  saveProducts();
+  renderAdminGrid();
+  renderProducts(curFilter);
+  renderFilterBar();
+  renderCatGrid();
+  updateAdminStats();
+  toast('✅ O\'chirildi', 'ok');
+}
+
+function toggleStockLocal(id, curStock) {
+  const idx = products.findIndex(p => p.id === id);
+  if (idx < 0) return;
+  products[idx].inStock = curStock ? 0 : 1;
+  saveProducts();
+  renderAdminGrid();
+  renderProducts(curFilter);
+  toast(curStock ? '❌ Tugagan' : '✅ Mavjud', 'ok');
+}
+
+function changeImgLocal(id) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    if (f.size > 3 * 1024 * 1024) { toast('⚠ 3MB dan kichik bo\'lsin!', 'err'); return; }
+    const r = new FileReader();
+    r.onload = e => {
+      const idx = products.findIndex(p => p.id === id);
+      if (idx >= 0) { products[idx].img = e.target.result; saveProducts(); renderAdminGrid(); renderProducts(curFilter); toast('✅ Rasm yangilandi!', 'ok'); }
+    };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+
+function previewImg(input) {
+  const f = input.files[0]; if (!f) return;
+  if (f.size > 3 * 1024 * 1024) { toast('⚠ 3MB dan kichik bo\'lsin!', 'err'); return; }
+  const r = new FileReader();
+  r.onload = e => {
+    document.getElementById('pImg').value = e.target.result;
+    document.getElementById('imgNote').innerHTML = `<span style="color:#00c851;font-weight:700">✅ ${f.name}</span>`;
+  };
+  r.readAsDataURL(f);
+}
+
+function addCategory() {
+  const name = document.getElementById('newCatName').value.trim();
+  if (!name) { toast('⚠ Kategoriya nomini kiriting!', 'err'); return; }
+  if (getAllCats().includes(name)) { toast('⚠ Bu kategoriya allaqachon mavjud!', 'err'); return; }
+  extraCats.push(name);
+  saveCats();
+  renderFilterBar();
+  renderCatGrid();
+  renderCatManage();
+  document.getElementById('newCatName').value = '';
+  toast('✅ Kategoriya qo\'shildi!', 'ok');
+}
+
+function deleteCat(name) {
+  extraCats = extraCats.filter(c => c !== name);
+  saveCats();
+  renderFilterBar();
+  renderCatGrid();
+  renderCatManage();
+  toast('✅ Kategoriya o\'chirildi', 'ok');
+}
+
+function loadSettingsForm() {
+  document.getElementById('settPhone').value = settings.phone || '';
+  document.getElementById('settTg').value = settings.tg || '';
+  document.getElementById('settIg').value = settings.ig || '';
+  document.getElementById('settAddr').value = settings.addr || '';
+}
+
+function saveSettings() {
+  settings = {
+    phone: document.getElementById('settPhone').value.trim(),
+    tg: document.getElementById('settTg').value.trim(),
+    ig: document.getElementById('settIg').value.trim(),
+    addr: document.getElementById('settAddr').value.trim()
+  };
+  saveSettingsLS();
+  applySettings();
+  toast('✅ Sozlamalar saqlandi!', 'ok');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+let toastTimer;
+function toast(msg, type = 'ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
+}
+
+// ============================================================
+// NAV / MOBILE
+// ============================================================
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+function setupNavHighlight() {
+  const sections = ['hero', 'categories', 'products', 'contact'];
+  const links = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let cur = 'hero';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 200) cur = id;
+    });
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+  });
+}
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+let revealObs;
+function setupScrollReveal() {
+  revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+}
+
+// ============================================================
+// AI CHAT
+// ============================================================
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('ai-win').classList.toggle('open', chatOpen);
+}
+
+function addBotMsg(text) {
+  const msgs = document.getElementById('aiMsgs');
+  const now = new Date().toLocaleTimeString('uz', { hour: '2-digit', minute: '2-digit' });
+  msgs.innerHTML += `<div class="msg bot">
+    <div class="msg-av">D</div>
+    <div><div class="msg-bub">${text}</div><div class="msg-time">${now}</div></div>
+  </div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('aiMsgs');
+  const now = new Date().toLocaleTimeString('uz', { hour: '2-digit', minute: '2-digit' });
+  msgs.innerHTML += `<div class="msg user">
+    <div class="msg-av">👤</div>
+    <div><div class="msg-bub">${text}</div><div class="msg-time">${now}</div></div>
+  </div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('aiMsgs');
+  msgs.innerHTML += `<div class="msg bot" id="typingMsg">
+    <div class="msg-av">D</div>
+    <div class="typing-ind"><div class="td"></div><div class="td"></div><div class="td"></div></div>
+  </div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function getBotReply(msg) {
+  const m = msg.toLowerCase();
+  const phone = settings.phone || '+998 90 123 45 67';
+  const addr = settings.addr || 'Toshkent, Yunusobod, 19-kvartal';
+  if (m.includes('narx') || m.includes('qancha') || m.includes('price')) {
+    const sorted = [...products].filter(p=>p.inStock).sort((a,b)=>a.price-b.price);
+    if (!sorted.length) return "Hozirda narx ma'lumotlari yo'q.";
+    return `💰 Narxlar:\n• Gitara chexol: 220,000 – 480,000 so'm\n• Demete: 600,000 – 1,100,000 so'm\n• BYD: 580,000 – 1,350,000 so'm\n• Nakitka: 180,000 – 450,000 so'm\n\nBatafsil: ${phone}`;
+  }
+  if (m.includes('toyota')) {
+    const toyotas = products.filter(p => (p.brand||'').toLowerCase().includes('toyota') && p.inStock);
+    if (toyotas.length) return `🚗 Toyota uchun ${toyotas.length} ta chexol mavjud:\n` + toyotas.slice(0,3).map(p=>` • ${p.name} — ${fp(p.price)}`).join('\n') + `\n\nBatafsil: ${phone}`;
+    return `Toyota uchun chexollar mavjud! Qo'ng'iroq qiling: ${phone}`;
+  }
+  if (m.includes('byd')) {
+    const byds = products.filter(p => p.category === 'BYD' && p.inStock);
+    if (byds.length) return `⚡ BYD uchun ${byds.length} ta chexol:\n` + byds.slice(0,3).map(p=>` • ${p.name} — ${fp(p.price)}`).join('\n') + `\n\nTel: ${phone}`;
+    return `BYD chexollari mavjud! Tel: ${phone}`;
+  }
+  if (m.includes('manzil') || m.includes('adres') || m.includes('qayer')) {
+    return `📍 Manzil: ${addr}\n\nXarita: https://maps.google.com?q=41.372192,69.311120`;
+  }
+  if (m.includes('telefon') || m.includes('tel') || m.includes('ring') || m.includes('qo\'ng\'iroq')) {
+    return `📞 Telefon: ${phone}\n✈️ Telegram: ${settings.tg || '@KY9N37YR'}`;
+  }
+  if (m.includes('to\'lov') || m.includes('tolov') || m.includes('payment') || m.includes('karta')) {
+    return `💳 To'lov usullari:\n• Naqd pul\n• Bank kartasi (Payme, Click)\n• Muddatli to'lov\n\nBatafsil: ${phone}`;
+  }
+  if (m.includes('yetkazib') || m.includes('deliver') || m.includes('dostavka')) {
+    return `🚚 Yetkazib berish:\n• Toshkent bo'ylab mavjud\n• Narx kelishiladi\n• Tez yetkazish\n\nTel: ${phone}`;
+  }
+  if (m.includes('kafolat') || m.includes('garantiya')) {
+    return `✅ Kafolat:\n• Barcha mahsulotlarga kafolat beriladi\n• Muammo bo'lsa biz hal qilamiz\n\nTel: ${phone}`;
+  }
+  const total = products.length;
+  const inStock = products.filter(p=>p.inStock).length;
+  return `Salom! 😊 Bizda ${total} ta mahsulot bor, ${inStock} tasi mavjud.\n\nKo'proq ma'lumot uchun:\n📞 ${phone}\n✈️ ${settings.tg || '@KY9N37YR'}\n\nNima haqida so'ramoqchisiz?`;
+}
+
+function sendQ(q) { sendMsgText(q); }
+
+function sendMsg() {
+  const inp = document.getElementById('aiInput');
+  sendMsgText(inp.value.trim());
+  inp.value = '';
+  inp.style.height = 'auto';
+}
+
+function sendMsgText(text) {
+  if (!text) return;
+  if (!chatOpen) toggleChat();
+  addUserMsg(text);
+  document.getElementById('aiSend').disabled = true;
+  showTyping();
+  setTimeout(() => {
+    const tm = document.getElementById('typingMsg');
+    if (tm) tm.remove();
+    addBotMsg(getBotReply(text));
+    document.getElementById('aiSend').disabled = false;
+  }, 700 + Math.random() * 500);
+}
+
+function aiKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }
+function aiResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 90) + 'px'; }
+</script>
+</body>
+</html>
